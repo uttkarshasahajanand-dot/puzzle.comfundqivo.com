@@ -1,4 +1,4 @@
-# comfundqivo site
+# fundqivo site
 
 A static website. Upload the contents of `site/` to the root of your domain.
 
@@ -34,7 +34,7 @@ visitor's browser, and sign-in and forms only say they are not connected.
 ## Check before publishing
 
 - Legal, About and Contact pages: replace `[Your company name]`, `[Your city]`, and set up the
-  `@comfundqivo.com` email addresses they list.
+  `@fundqivo.com` email addresses they list.
 - Social links point to `#`.
 - Claims such as "20M+ players" came from the original. Change them to what is true for you.
 - As on the original, the first answer option is always the correct one.

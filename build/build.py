@@ -1,4 +1,4 @@
-"""Build the static comfundqivo site from the saved reference pages.
+"""Build the static fundqivo site from the saved reference pages.
 
 usage: python -I build.py <ref_dir> <out_dir>
 """
@@ -10,7 +10,7 @@ from strip_adsense import strip
 
 REF, OUT = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
-BRAND, DOMAIN = "comfundqivo", "puzzle.comfundqivo.com"
+BRAND, DOMAIN = "fundqivo", "fundqivo.com"
 
 
 def read(p):
@@ -80,8 +80,8 @@ def rebrand(t):
     t = re.sub(r"(['\"])%s/" % re.escape(ORIGIN), r"\1/", t)
     t = re.sub(r"https://(?:www\.)?(?:twitter|facebook|instagram)\.com/%s|https://(?:www\.)?linkedin\.com/company/%s" % (OLD, OLD), "#", t)
     t = t.replace(HOST, DOMAIN).replace(APEX, DOMAIN)
-    t = t.replace(OLD.upper(), BRAND.upper()).replace(OLD.capitalize(), BRAND).replace(OLD, "comfundqivo")
-    t = t.replace("@" + DOMAIN, "@comfundqivo.com")
+    t = t.replace(OLD.upper(), BRAND.upper()).replace(OLD.capitalize(), BRAND).replace(OLD, "fundqivo")
+    t = t.replace("@" + DOMAIN, "@fundqivo.com")
     # the original operator's company details must not appear as yours
     t = re.sub(r"Prince IT Solutions?", "[Your company name]", t)
     t = t.replace("Surat, Gujarat", "[Your city, state]").replace("Surat", "[Your city]")
@@ -281,7 +281,7 @@ def mark(size):
     im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, 511, 511), 112, fill="#8b5cf6")
-    d.text((256, 262), "C", font=font(300), fill="#ffffff", anchor="mm")
+    d.text((256, 262), "F", font=font(300), fill="#ffffff", anchor="mm")
     d.ellipse((366, 58, 446, 138), fill="#fbbf24")
     return im.resize((size, size), Image.LANCZOS)
 
@@ -292,7 +292,7 @@ mark(180).save(os.path.join(OUT, "img/favicon/apple-touch-icon.png"))
 mark(48).save(os.path.join(OUT, "img/favicon/favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
 write("img/favicon/favicon.svg",
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#8b5cf6"/>'
-      '<text x="256" y="362" font-family="Arial" font-weight="700" font-size="300" fill="#fff" text-anchor="middle">C</text>'
+      '<text x="256" y="362" font-family="Arial" font-weight="700" font-size="300" fill="#fff" text-anchor="middle">F</text>'
       '<circle cx="406" cy="98" r="40" fill="#fbbf24"/></svg>')
 seo = Image.new("RGB", (1200, 630), "#0c0a1a")
 seo.paste(mark(220), (490, 110), mark(220))
